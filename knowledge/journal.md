@@ -9,7 +9,7 @@ method:
 status: draft
 version: "0.2"
 created: 2026-02-24
-updated: 2026-11-10
+updated: 2026-12-17
 language: de
 authors:
   - "Christopher Pollin"
@@ -165,12 +165,30 @@ Abgleich der Wissensbasis mit der Git-Historie seit dem Eintrag vom 2026-05-09. 
 
 `CLAUDE.md` führt die seither hinzugekommenen Dateien in der Dateistruktur. `python scripts/test_pipeline.py`, `python -m pytest tests` und `python scripts/validate_tei.py` laufen fehlerfrei. Die öffentliche Kopie unter `docs/vault/` ist nicht neu synchronisiert und enthält diesen Eintrag deshalb nicht.
 
+## 2026-12-17 — Öffentlicher Wissensbereich geprüft, Impressumslink ergänzt
+
+- Anlass: Der Human User will das interne Projektwissen von der Website nehmen. Websites seiner Repositorys sollen nur für Leserinnen und Leser bestimmte Inhalte ausliefern.
+- Befund: `docs/vault.html` liefert sieben Dokumente aus `docs/vault/` auf dem Stand vom 2026-06-19 aus. Journal und Korrekturliste sind seit `8c67e61` nicht mehr dabei, `docs/methode.html` nennt sie aber noch als öffentlich einsehbar und spricht von zehn Dokumenten.
+- Befund: Der Bereich war nach D-13 in `specification.md` bewusst für die Antragskollegen öffentlich. Der Förderantrag ist nach Bestätigung vom 2026-10-16 abgelehnt, dieser Grund entfällt.
+- Befund: `docs/richtlinien.html` deckt die Kodierungsregeln in Grundzügen ab. Es fehlen die Datengrundlage mit Zitierhinweis (`data.md`, Abschnitt Datenquellen) und die ungeklärten Siglen G, R, H, A und C in der Haupttext-Spalte (`data.md`, Abschnitt Quellen-Siglen).
+- Geändert: Die Fußzeilen von `docs/index.html`, `docs/methode.html` und `docs/richtlinien.html` verlinken das Impressum von Digital Humanities Craft (`f24d9b9`), live geprüft. Am Wissensbereich selbst ist noch nichts geändert.
+
 ## Offene Punkte
 
 ### Nächste Schritte
+- Wissensbereich von der Website nehmen. Das Entfernen ist vom Human User grundsätzlich gewünscht. Der folgende Zuschnitt ist ein Vorschlag des Agenten vom 2026-12-17 und wartet auf sein Ja.
+  1. Datengrundlage mit Zitierhinweis und offene Siglenfragen als zwei kurze Abschnitte in `docs/richtlinien.html` aufnehmen.
+  2. `docs/vault/` entfernen, `docs/vault.html` durch eine Weiterleitung auf `methode.html` ersetzen und die Navigationslinks in `docs/index.html`, `docs/methode.html` und `docs/richtlinien.html` streichen.
+  3. In `docs/methode.html` den Absatz über die zehn Dokumente und die Tabellenzeile „Research Vault“ anpassen.
+  4. `scripts/sync_vault.py` und seinen Aufruf am Ende von `scripts/build_tei.py` entfernen, sonst entsteht der Bereich beim nächsten Bau neu.
+  5. D-13 in `specification.md` als abgelöst kennzeichnen und `CLAUDE.md` sowie `ReadMe.md` nachziehen.
+
+### Nur bei einer Fortsetzung des Projekts
+
+Der Förderantrag ist abgelehnt und weitere Arbeit ist nicht vereinbart.
+
 - Augustinus-2-Korrekturen V3–5/V6 gegenprüfen lassen (Scroll-Bug ist gefixt)
 - Videocall mit Auftraggeber: R-Sigle endgültig (Remigius vs. Romanum), Grundtext-Zeilenumbrüche der Handschrift (Daten oder Quelle dafür)
-- Methoden-Paket (`docs/methode.html` stabilisieren + zitierbares PDF) für Antrag
 
 ### Bekannte Limitationen (Stand Iteration 2)
 - Trailing Hyphen V7 `irgân-` (Versgrenze, TEI-Strukturproblem — unverändert seit Iteration 1, Low-Prio)
